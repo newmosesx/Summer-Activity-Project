@@ -1,6 +1,7 @@
 package org.example;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args){
@@ -41,12 +42,24 @@ public class Main {
         System.out.println(book.confirmationMessage());
         System.out.println();
 
-
         MusicActivity music = new MusicActivity("Piano club", "Dundee", "Thur", "4-5pm", 18.00, "Piano", 2);
         System.out.println(music);
         System.out.println();
 
+        ArrayList<Activity> activities = new ArrayList<>();
+        activities.add(archeryBeginner);
+        activities.add(swimmingInflatables);
+        activities.add(music);
 
+        for (Activity obj: activities){
+            System.out.println(obj);
+        }
 
+        System.out.println();
+        System.out.println(new Activity().matches(activities, music));
+        System.out.println();
+        System.out.println(new Activity().matches(-98.077));
+        System.out.println();
+        System.out.println(archeryBeginner.matches("Barcelona", -98.077));
     }
 }

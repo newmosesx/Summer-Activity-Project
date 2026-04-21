@@ -1,5 +1,7 @@
 package org.example;
 
+import java.util.ArrayList;
+
 public class Activity {
 
     private String title;
@@ -96,6 +98,18 @@ public class Activity {
 
     public void setPricePerWeek(double pricePerWeek) {
         this.pricePerWeek = pricePerWeek;
+    }
+
+    public boolean matches(ArrayList<Activity> list, Activity obj){
+        return list.contains(obj);
+    }
+
+    public boolean matches(double maxPrice){
+        return this.pricePerWeek <= maxPrice;
+    }
+
+    public boolean matches(String searchLocation, double maxPrice){
+        return this.location.contains(searchLocation) && this.pricePerWeek <= maxPrice;
     }
 
     @Override
